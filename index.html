@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon New Look Studio | Blue edit</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #eef6fc; /* soft blue background */
+            color: #1e2b3c;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* section spacing */
+        section {
+            padding: 5rem 0;
+        }
+
+        /* headings with blue gradient + underline */
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            background: linear-gradient(145deg, #1d4e6f, #2f7c9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #4f9bc2;
+            border-radius: 4px;
+        }
+
+        /* animation base */
+        .fade-up, .fade-in, .zoom-in {
+            opacity: 0;
+            transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        .fade-up { transform: translateY(30px); }
+        .fade-in { transform: translateY(0); }
+        .zoom-in { transform: scale(0.92); }
+        .appear {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+        }
+
+        /* fixed header / navbar (fully responsive, mobile toggle) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: rgba(208, 231, 248, 0.9);
+            backdrop-filter: blur(16px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(28, 78, 110, 0.15);
+            border-bottom: 1px solid #b3d6f0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #175a83, #1e6a96);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            background: none;
+            -webkit-text-fill-color: #2273a3;
+            margin-right: 6px;
+        }
+
+        /* menu toggle (hamburger) */
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            color: #1d5c82;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #16394e;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            color: #1d72a3;
+            border-bottom-color: #4196c9;
+        }
+
+        /* mobile menu */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #d4ebfb;
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-out;
+                box-shadow: 0 20px 25px -10px #8fb9da;
+                border-radius: 0 0 30px 30px;
+                z-index: 999;
+            }
+            .nav-links.active {
+                max-height: 460px;
+                padding: 1.8rem 0;
+            }
+            .nav-links a {
+                margin: 0.7rem 0;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* push content below fixed header */
+        main {
+            margin-top: 85px;
+        }
+
+        /* buttons */
+        .btn-primary {
+            background: #1a6891;
+            color: white;
+            padding: 0.9rem 2.4rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 22px #9ec3e2;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: #2e84b3;
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1a6891;
+            color: #1a6891;
+            padding: 0.8rem 2.4rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #1a6891;
+            color: white;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+        .hero-content {
+            flex: 1 1 350px;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            background: linear-gradient(130deg, #12445f, #1e6b93);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-image {
+            flex: 1 1 350px;
+            border-radius: 50px 150px 50px 150px;
+            overflow: hidden;
+            box-shadow: 0 35px 40px -20px #367a9e;
+        }
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+
+        /* about */
+        .about-grid {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-img {
+            flex: 1 1 300px;
+            border-radius: 40px 120px 40px 120px;
+            overflow: hidden;
+        }
+        .about-img img {
+            width: 100%;
+        }
+        .about-text {
+            flex: 1 1 350px;
+        }
+
+        /* services cards */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: white;
+            padding: 2.2rem 1rem;
+            border-radius: 40px 10px 40px 10px;
+            text-align: center;
+            box-shadow: 0 20px 25px -12px #aac9e2;
+            transition: 0.3s;
+            border: 1px solid #c7e2fa;
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: #2679aa;
+        }
+        .service-card:hover {
+            transform: translateY(-14px);
+            background: #ecf7ff;
+        }
+
+        /* price cards */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+        .price-card {
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            border-radius: 30px 10px 30px 10px;
+            padding: 2rem 1.2rem;
+            box-shadow: 0 20px 25px -14px #a3c2dc;
+            border: 1px solid #c5defa;
+            text-align: center;
+        }
+        .price-card h3 {
+            font-size: 1.9rem;
+            color: #144e70;
+        }
+        .price-card .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e6b93;
+            margin: 1rem 0;
+        }
+
+        /* blog cards */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 30px 10px 30px 10px;
+            overflow: hidden;
+            box-shadow: 0 16px 20px -8px #b0cfec;
+            transition: 0.4s;
+        }
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .blog-content {
+            padding: 1.5rem;
+        }
+        .blog-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 2rem;
+        }
+        .team-member {
+            background: #e3f0fc;
+            padding: 1.8rem 0.5rem;
+            border-radius: 40px 10px 40px 10px;
+            text-align: center;
+        }
+        .team-member img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #b3d6f0;
+        }
+
+        /* testimonials */
+        .testimonial-slide {
+            background: #d9ecfd;
+            padding: 2.5rem;
+            border-radius: 50px 10px 50px 10px;
+            font-style: italic;
+            margin: 1rem 0;
+            border: 1px solid #b3d6f0;
+        }
+
+        /* ----- CONTACT SECTION WITH FORM (blue tone, interesting) ----- */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: linear-gradient(115deg, #cde3f7, #ecf5fe);
+            border-radius: 70px 20px 70px 20px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 35px #9bb9d6;
+        }
+        .contact-info {
+            flex: 1 1 260px;
+        }
+        .contact-info i {
+            font-size: 1.8rem;
+            color: #1f6791;
+            margin-right: 1rem;
+            width: 40px;
+        }
+        .contact-form {
+            flex: 1 1 360px;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 60px;
+            background: white;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px #b1cde6;
+            border: 1px solid #daeafc;
+        }
+        .form-group textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: 2px solid #2e84b3;
+        }
+
+        /* footer */
+        footer {
+            background: #123b50;
+            color: #e2f0fd;
+            padding: 3rem 2rem 1.5rem;
+            border-radius: 50px 50px 0 0;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .footer-grid a {
+            color: #b3dcff;
+            text-decoration: none;
+        }
+        .social a {
+            font-size: 1.6rem;
+            margin-right: 1rem;
+            color: #c2e2ff;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            color: #98c0dd;
+        }
+
+        @media (max-width: 600px) {
+            h2 { font-size: 2.2rem; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- fixed header with logo + toggle -->
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fas fa-cut"></i> NewLook</div>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#prices">Prices</a>
+                <a href="#blog">Blog</a>
+                <a href="#team">Team</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. HERO section -->
+        <section id="home">
+            <div class="container hero">
+                <div class="hero-content fade-up">
+                    <h1>Salon<br>New Look Studio</h1>
+                    <p style="font-size: 1.3rem; margin: 1.5rem 0 2rem;">Blue‑wave elegance: precision cuts, color & spa.</p>
+                    <a href="#" class="btn-primary"><i class="fas fa-calendar-check"></i> book appointment</a>
+                    <a href="#" class="btn-outline" style="margin-left: 1rem;">view lookbook</a>
+                </div>
+                <div class="hero-image zoom-in">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1974&auto=format&fit=crop" alt="salon model">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT section -->
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-img zoom-in">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=2070&auto=format&fit=crop" alt="about salon">
+                </div>
+                <div class="about-text fade-up">
+                    <h2>About Us</h2>
+                    <p style="font-size: 1.25rem;">Since 2012, our studio blends modern trends with calming blue serenity. Eco‑friendly, award‑winning stylists.</p>
+                    <p style="margin: 2rem 0; color:#31698e;"><i class="fas fa-check-circle" style="color:#1f7aa8;"></i>  cruelty‑free  <span style="margin-left: 2rem;"><i class="fas fa-award"></i> 5 star team</span></p>
+                    <a href="#" class="btn-outline">meet founders</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES -->
+        <section id="services">
+            <div class="container">
+                <h2 class="fade-up">Our Services</h2>
+                <div class="service-grid">
+                    <div class="service-card fade-up"><i class="fas fa-cut"></i><h3>Precision Cut</h3><p>from ₹499</p></div>
+                    <div class="service-card fade-up"><i class="fas fa-paint-brush"></i><h3>Color & Balayage</h3><p>from ₹1899</p></div>
+                    <div class="service-card fade-up"><i class="fas fa-spa"></i><h3>Spa Treatment</h3><p>from ₹1299</p></div>
+                    <div class="service-card fade-up"><i class="fas fa-child"></i><h3>Bridal Styling</h3><p>custom</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PRICES -->
+        <section id="prices">
+            <div class="container">
+                <h2 class="fade-up">Prices</h2>
+                <div class="price-grid">
+                    <div class="price-card fade-in"><h3>Women's cut</h3><div class="price">$45</div><p>wash + blowdry</p></div>
+                    <div class="price-card fade-in"><h3>Men's cut</h3><div class="price">$30</div><p>+ styling</p></div>
+                    <div class="price-card fade-in"><h3>Balayage</h3><div class="price">$120</div><p>full color</p></div>
+                    <div class="price-card fade-in"><h3>Keratin</h3><div class="price">$150</div><p>smoothing</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BLOG -->
+        <section id="blog">
+            <div class="container">
+                <h2 class="fade-up">Latest Blog</h2>
+                <div class="blog-grid">
+                    <div class="blog-card zoom-in"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4707?q=80&w=2069&auto=format&fit=crop" alt="blog"><div class="blog-content"><h3>5 summer hair trends</h3><p>1 day ago</p></div></div>
+                    <div class="blog-card zoom-in"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2069&auto=format&fit=crop" alt="blog"><div class="blog-content"><h3>post‑color care</h3><p>3 days ago</p></div></div>
+                    <div class="blog-card zoom-in"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=2070&auto=format&fit=crop" alt="blog"><div class="blog-content"><h3>bridal hair guide</h3><p>1 week ago</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TEAM -->
+        <section id="team">
+            <div class="container">
+                <h2 class="fade-up">Meet the team</h2>
+                <div class="team-grid">
+                    <div class="team-member fade-up"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=2069&auto=format&fit=crop" alt="stylist"><h4>Maya</h4><p>colourist</p></div>
+                    <div class="team-member fade-up"><img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?q=80&w=1974&auto=format&fit=crop" alt="stylist"><h4>Rayan</h4><p>cutter</p></div>
+                    <div class="team-member fade-up"><img src="https://i.guim.co.uk/img/media/89ba2a87eee21970cbccd818950a8fc2b1eec559/327_85_2390_1912/master/2390.jpg?width=465&dpr=1&s=none&crop=none" alt="stylist"><h4>Leah</h4><p>texture</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TESTIMONIALS -->
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="fade-up">Testimonials</h2>
+                <div class="testimonial-slide zoom-in"><i class="fas fa-quote-left" style="font-size:2rem; color:#5f9dc9;"></i><p style="font-size: 1.4rem;">"Maya gave me the best balayage – the blue calm vibe of the salon is unreal."</p><h4>— Ayesha Khan</h4></div>
+                <div class="testimonial-slide zoom-in" style="margin-top:2rem;"><i class="fas fa-quote-left" style="font-size:2rem; color:#5f9dc9;"></i><p style="font-size: 1.4rem;">"Rayan's cut is perfection. Friendly, clean, absolutely coming back."</p><h4>— Sami Ahmed</h4></div>
+            </div>
+        </section>
+
+        <!-- 8. CONTACT section with form (blue, interesting) -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="fade-up">Let's connect</h2>
+                <div class="contact-row fade-in">
+                    <div class="contact-info">
+                        <h3 style="color:#1a4f72; margin-bottom: 1.5rem;"><i class="fas fa-map-pin"></i> visit us</h3>
+                        <p><i class="fas fa-phone-alt"></i> 0300 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> hello@newlook.studio</p>
+                        <p><i class="fas fa-clock"></i> tue–sat 10am–8pm</p>
+                        <div style="margin-top: 2rem; background: #c7e2fa; border-radius: 30px; padding: 1rem;">
+                            <p><i class="fas fa-star" style="color:#1e6b93;"></i> <strong>book directly & get 10% off</strong></p>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form action="#" method="post">
+                            <div class="form-group">
+                                <input type="text" placeholder="your name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="email address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" placeholder="phone (optional)">
+                            </div>
+                            <div class="form-group">
+                                <textarea rows="4" placeholder="tell us about your dream look..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> send message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. FOOTER (ninth section) -->
+    <footer>
+        <div class="footer-grid">
+            <div><h3 style="color:#c1e2ff;"><i class="fas fa-cut"></i> New Look Studio</h3><p>blue serenity, bold style.</p></div>
+            <div><h4>quick links</h4><p><a href="#">home</a><br><a href="#">services</a><br><a href="#contact">contact</a></p></div>
+            <div class="social"><h4>social</h4><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a></div>
+        </div>
+        <div class="copyright">© 2025 Salon New Look Studio — all rights reserved.</div>
+    </footer>
+
+    <!-- mobile toggle + animation observer -->
+    <script>
+        (function() {
+            const toggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            toggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            const links = navLinks.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            const animated = document.querySelectorAll('.fade-up, .fade-in, .zoom-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+            animated.forEach(el => observer.observe(el));
+
+            window.addEventListener('load', () => {
+                animated.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('appear');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
